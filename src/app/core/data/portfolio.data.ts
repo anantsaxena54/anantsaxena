@@ -43,7 +43,7 @@ export const SELECTED_PROJECTS: ProjectItem[] = [
     url: 'https://rishabhsahu.in',
     accentColor: '#1a1410',
     bgColor: '#f3eee8',
-    image: '/previews/rishabhsahu.png',
+    image: 'previews/rishabhsahu.png',
     overview:
       'Designed and built an atmospheric, cinema-grade Angular portfolio for Mumbai-based visual artist, cinematographer, editor, and VFX artist Rishabh Sahu. Anchored by the tagline "Frames that linger — stories that cut," the experience translates a moody dark studio aesthetic into a fast, interactive showcase featuring 44 curated works across 250+ delivered brand campaigns.',
     deliverables: [
@@ -70,7 +70,7 @@ export const SELECTED_PROJECTS: ProjectItem[] = [
     url: 'https://adcutstudios.in',
     accentColor: '#2b5164',
     bgColor: '#efeeeb',
-    image: '/previews/adcutstudios.png',
+    image: 'previews/adcutstudios.png',
     overview:
       'Designed and developed the official website for AdCut Studios — a creative post-production and filmmaking house built around "From the first cut to the final frame." The dark, condensed-type showcase highlights offline/online finishing, color grading, VFX, CGI, and social cutdowns delivered for 30+ global and Indian brands.',
     deliverables: [
@@ -97,7 +97,7 @@ export const SELECTED_PROJECTS: ProjectItem[] = [
     url: 'https://arunchelani.in',
     accentColor: '#90211d',
     bgColor: '#f2ebde',
-    image: '/previews/arunchelani.png',
+    image: 'previews/arunchelani.png',
     overview:
       'Built a sleek, video-led Angular portfolio for film and commercial editor Arun Chelani (founder and lead editor at AdCut Studios). Sharing a cohesive design system with AdCut Studios while carrying a personal editorial voice, it opens with a full-bleed looping reel hero and stacked project rows with instant video previews.',
     deliverables: [
@@ -178,9 +178,9 @@ export const SELECTED_PROJECTS: ProjectItem[] = [
 ];
 
 export const MORE_PROJECTS = [
-  { name: 'Rishabh Sahu', year: '2025', tag: 'Cinema / Portfolio', url: 'https://rishabhsahu.in', image: '/previews/rishabhsahu.png' },
-  { name: 'AdCut Studios', year: '2026', tag: 'Ad Films / Studio', url: 'https://adcutstudios.in', image: '/previews/adcutstudios.png' },
-  { name: 'Arun Chelani', year: '2026', tag: 'Film Editor', url: 'https://arunchelani.in', image: '/previews/arunchelani.png' },
+  { name: 'Rishabh Sahu', year: '2025', tag: 'Cinema / Portfolio', url: 'https://rishabhsahu.in', image: 'previews/rishabhsahu.png' },
+  { name: 'AdCut Studios', year: '2026', tag: 'Ad Films / Studio', url: 'https://adcutstudios.in', image: 'previews/adcutstudios.png' },
+  { name: 'Arun Chelani', year: '2026', tag: 'Film Editor', url: 'https://arunchelani.in', image: 'previews/arunchelani.png' },
   { name: 'Paras Electricals', year: '2026', tag: 'Coming Soon', url: 'https://paraselectricals.in' },
   { name: 'AKP Films', year: '2026', tag: 'In Progress · Web', url: 'http://akpfilms.com/' },
   { name: 'Elevate Sports Lab', year: '2026', tag: 'In Progress · App', url: '/projects/elevate-sports-lab' },
