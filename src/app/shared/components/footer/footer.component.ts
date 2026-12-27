@@ -69,10 +69,14 @@ gsap.registerPlugin(ScrollTrigger);
   `,
   styles: [`
     .site-footer {
-      border-top: 1px solid var(--color-border);
-      background: #f7f6f4;
+      border-top: 1px solid rgba(43, 81, 100, 0.16);
+      background: linear-gradient(180deg, #efeeeb 0%, #f2ebde 100%);
       color: var(--color-primary);
       padding-block: 3rem 1.75rem;
+    }
+    :host-context(html[data-mode="dark"]) .site-footer {
+      border-top-color: var(--color-border);
+      background: linear-gradient(180deg, #111113 0%, #171514 100%);
     }
     .footer-inner {
       display: flex;
@@ -97,20 +101,21 @@ gsap.registerPlugin(ScrollTrigger);
     }
     .footer-name {
       font-family: var(--font-display);
-      font-size: clamp(2.4rem, 4.8vw, 4.25rem);
-      font-weight: 200;
-      letter-spacing: -0.03em;
-      line-height: 0.95;
+      font-size: clamp(2.1rem, 4.2vw, 3.75rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 0.94;
       white-space: nowrap;
+      text-transform: uppercase;
     }
     .name-outline {
-      color: #030303;
+      color: var(--color-primary);
       opacity: 0.22;
     }
     .name-fill {
       position: absolute;
       inset: 0;
-      color: #030303;
+      color: var(--color-primary);
       clip-path: inset(100% 0 0 0);
       will-change: clip-path;
     }
@@ -249,7 +254,7 @@ export class FooterComponent implements OnInit {
   copyEmail(): void {
     this.sound.playClick();
     if (typeof navigator !== 'undefined' && navigator.clipboard) {
-      navigator.clipboard.writeText('anantsaxena54@gmail.com').catch(() => {});
+      navigator.clipboard.writeText('anantsaxena54@gmail.com').catch(() => { });
     }
     this.copied.set(true);
     setTimeout(() => this.copied.set(false), 1800);

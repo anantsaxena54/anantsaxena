@@ -17,7 +17,10 @@ CustomEase.create('loader', '0.65, 0.01, 0.05, 0.99');
             <span class="h2-tag">{{ progress() }}%</span>
           </div>
           <div class="loader-center">
-            <div #titleEl class="loader-title">Anant Saxena</div>
+            <div class="loader-name-wrap">
+              <div class="loader-title loader-outline">Anant Saxena</div>
+              <div #titleFill class="loader-title loader-fill">Anant Saxena</div>
+            </div>
             <p class="h2-tag loader-sub">DESIGN &amp; DEVELOPMENT</p>
           </div>
           <div class="loader-bar-wrap">
@@ -32,8 +35,8 @@ CustomEase.create('loader', '0.65, 0.01, 0.05, 0.99');
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background-color: var(--color-primary);
-      color: var(--color-white);
+      background-color: #030303;
+      color: #ffffff;
       display: flex;
       align-items: stretch;
       padding: var(--container-spacing);
@@ -51,20 +54,36 @@ CustomEase.create('loader', '0.65, 0.01, 0.05, 0.99');
     }
     .loader-top .h2-tag,
     .loader-sub {
-      color: var(--color-white);
+      color: #ffffff;
       opacity: 0.7;
     }
     .loader-center {
       text-align: center;
       overflow: hidden;
     }
+    .loader-name-wrap {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 1rem;
+    }
     .loader-title {
       font-family: var(--font-display);
-      font-weight: 200;
-      font-size: clamp(3rem, 8vw, 7.5rem);
-      letter-spacing: -0.03em;
-      line-height: 1;
-      margin-bottom: 1rem;
+      font-weight: 800;
+      font-size: clamp(2.4rem, 6.8vw, 6rem);
+      letter-spacing: -0.04em;
+      line-height: 0.98;
+      text-transform: uppercase;
+    }
+    .loader-outline {
+      color: transparent;
+      -webkit-text-stroke: 1.25px rgba(255, 255, 255, 0.28);
+    }
+    .loader-fill {
+      position: absolute;
+      inset: 0;
+      color: #ffffff;
+      clip-path: inset(100% 0 0 0);
+      will-change: clip-path;
     }
     .loader-bar-wrap {
       width: 100%;
@@ -75,7 +94,7 @@ CustomEase.create('loader', '0.65, 0.01, 0.05, 0.99');
     .loader-bar {
       width: 100%;
       height: 100%;
-      background: var(--color-white);
+      background: #ffffff;
       transform-origin: left center;
       transform: scaleX(0);
     }
@@ -84,7 +103,7 @@ CustomEase.create('loader', '0.65, 0.01, 0.05, 0.99');
 export class LoaderComponent implements OnInit {
   @ViewChild('loaderEl') loaderEl?: ElementRef<HTMLDivElement>;
   @ViewChild('barEl') barEl?: ElementRef<HTMLDivElement>;
-  @ViewChild('titleEl') titleEl?: ElementRef<HTMLDivElement>;
+  @ViewChild('titleFill') titleFill?: ElementRef<HTMLDivElement>;
 
   readonly visible = signal(true);
   readonly progress = signal(0);
@@ -105,8 +124,8 @@ export class LoaderComponent implements OnInit {
   private runAnimation(): void {
     const loader = this.loaderEl?.nativeElement;
     const bar = this.barEl?.nativeElement;
-    const title = this.titleEl?.nativeElement;
-    if (!loader || !bar || !title) {
+    const fill = this.titleFill?.nativeElement;
+    if (!loader || !bar || !fill) {
       this.visible.set(false);
       return;
     }
@@ -119,19 +138,22 @@ export class LoaderComponent implements OnInit {
       },
     });
 
-    tl.fromTo(title, { yPercent: 100, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.65, ease: 'power3.out' })
-      .to(bar, { scaleX: 1, duration: 1.4, ease: 'loader' }, '<0.1')
+    tl.fromTo(
+      fill,
+      { clipPath: 'inset(100% 0 0 0)' },
+      { clipPath: 'inset(0% 0 0 0)', duration: 1.5, ease: 'loader' }
+    )
+      .to(bar, { scaleX: 1, duration: 1.5, ease: 'loader' }, '<')
       .to(
         counter,
         {
           val: 100,
-          duration: 1.4,
+          duration: 1.5,
           ease: 'loader',
           onUpdate: () => this.progress.set(Math.round(counter.val)),
         },
         '<'
       )
-      .to(title, { yPercent: -100, opacity: 0, duration: 0.4, ease: 'power2.in' })
-      .to(loader, { yPercent: -101, duration: 0.85, ease: 'loader' }, '-=0.15');
+      .to(loader, { yPercent: -101, duration: 0.85, ease: 'loader' }, '+=0.15');
   }
 }

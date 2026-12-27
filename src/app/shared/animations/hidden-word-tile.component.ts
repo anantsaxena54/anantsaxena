@@ -19,6 +19,7 @@ import { ANIMATION_CONFIG } from '../../core/config/animation.config';
       #tile
       type="button"
       class="grid-box hidden-tile"
+      [style.backgroundColor]="bgColor()"
       (click)="activated.emit()"
       [attr.aria-label]="ariaLabel() || word()"
     >
@@ -45,6 +46,9 @@ import { ANIMATION_CONFIG } from '../../core/config/animation.config';
       overflow: hidden;
       position: relative;
     }
+    :host-context(html[data-mode="dark"]) .hidden-tile {
+      background-color: #16161a !important;
+    }
     .bracket {
       font-family: var(--font-mono);
       font-size: 1.5rem;
@@ -69,6 +73,7 @@ import { ANIMATION_CONFIG } from '../../core/config/animation.config';
 export class HiddenWordTileComponent {
   readonly word = input<string>('PLAY SNAKE');
   readonly ariaLabel = input<string>('');
+  readonly bgColor = input<string>('var(--color-box)');
   readonly activated = output<void>();
 
   @ViewChild('tile') tileRef?: ElementRef<HTMLButtonElement>;

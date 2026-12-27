@@ -77,10 +77,12 @@ gsap.registerPlugin(ScrollTrigger);
         </div>
 
         <div class="hero-title-row">
-          <h1 class="hero-h1">Anant Saxena</h1>
+          <div class="hero-name-wrap">
+            <h1 class="hero-h1 hero-name-outline">Anant Saxena</h1>
+            <span #heroFill class="hero-h1 hero-name-fill" aria-hidden="true">Anant Saxena</span>
+          </div>
           <div class="hero-edition" aria-hidden="true">
-            <span class="h2-tag">EDITION / 2026</span>
-            <span class="edition-sub">Creative Developer</span>
+            <span class="h2-tag">EDITION / 2026 · CREATIVE DEVELOPER</span>
           </div>
         </div>
 
@@ -102,6 +104,7 @@ gsap.registerPlugin(ScrollTrigger);
           <div class="hero-tiles-wrap">
             <!-- Hidden Word Tile (triggers Snake Game) -->
             <app-hidden-word-tile
+              bgColor="#fef0f3"
               word="PLAY SNAKE"
               ariaLabel="Play Snake Game"
               (activated)="snakeOpen.set(true); sound.playClick()"
@@ -114,7 +117,7 @@ gsap.registerPlugin(ScrollTrigger);
               href="https://www.instagram.com/anantsaxena._?bqrl=MTg0dGsybTRqNnNlYg=="
               target="_blank"
               rel="noopener"
-              class="grid-box hero-tile"
+              class="grid-box hero-tile tile-ig"
               aria-label="Instagram"
               (mouseenter)="sound.playHover()"
             >
@@ -128,7 +131,7 @@ gsap.registerPlugin(ScrollTrigger);
               href="https://www.linkedin.com/in/anant-saxena1904/"
               target="_blank"
               rel="noopener"
-              class="grid-box hero-tile"
+              class="grid-box hero-tile tile-in"
               aria-label="LinkedIn"
               (mouseenter)="sound.playHover()"
             >
@@ -140,7 +143,7 @@ gsap.registerPlugin(ScrollTrigger);
               appIconTile
               brandColor="#90211d"
               href="mailto:anantsaxena54@gmail.com"
-              class="grid-box hero-tile"
+              class="grid-box hero-tile tile-mail"
               aria-label="Email"
               (mouseenter)="sound.playHover()"
             >
@@ -283,14 +286,16 @@ gsap.registerPlugin(ScrollTrigger);
       </section>
 
       <!-- ABOUT ME SUMMARY -->
-      <section class="about-sec container pad-120">
-        <div class="about-layout">
-          <h2 class="h2-tag">( ABOUT ME )</h2>
+      <section class="about-sec pad-120">
+        <div class="container about-layout">
+          <h2 class="h2-tag about-tag">( ABOUT ME )</h2>
           <div class="about-copy-wrap">
             <p class="about-lead">
-              UX/UI designer and creative developer crafting clean interfaces, thoughtful motion,
-              and scalable web experiences. I partner with brands, studios, and product teams to
-              translate ideas into high-performance websites and applications.
+              UX/UI designer and creative developer crafting
+              <span class="hl-slate">clean interfaces</span>,
+              <span class="hl-crimson">thoughtful motion</span>,
+              and <span class="hl-forest">scalable web experiences</span>.
+              I partner with brands, studios, and product teams to translate ideas into high-performance websites and applications.
             </p>
             <a routerLink="/about" class="btn-primary" (mouseenter)="sound.playHover()">
               More about me
@@ -333,7 +338,7 @@ gsap.registerPlugin(ScrollTrigger);
                   <div class="bp-grid">
                     <div class="bp-cell bp-accent bp-type">
                       <span class="bp-aa">Aa</span>
-                      <span class="bp-cap">SERIF · 200</span>
+                      <span class="bp-cap">BRICOLAGE · 800</span>
                     </div>
                     <div class="bp-cell bp-spacing">
                       <span class="bp-cap">8PX SCALE</span>
@@ -508,10 +513,12 @@ gsap.registerPlugin(ScrollTrigger);
       padding-top: 2.5rem;
       padding-bottom: 3rem;
       position: relative;
+      background-color: #faf9f6;
       background-image:
-        linear-gradient(to right, rgba(3, 3, 3, 0.028) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(3, 3, 3, 0.028) 1px, transparent 1px);
-      background-size: var(--box-size) var(--box-size);
+        radial-gradient(circle at 82% 18%, rgba(43, 81, 100, 0.08), transparent 42%),
+        linear-gradient(to right, rgba(3, 3, 3, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(3, 3, 3, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, var(--box-size) var(--box-size), var(--box-size) var(--box-size);
     }
     .hero-top {
       display: flex;
@@ -531,15 +538,17 @@ gsap.registerPlugin(ScrollTrigger);
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
+      color: #2b5164;
     }
     .availability-pill {
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
-      padding: 0.28rem 0.7rem;
-      border: 1px solid var(--color-border);
+      padding: 0.28rem 0.75rem;
+      border: 1px solid #b7dbb3;
       border-radius: var(--br-pill);
-      background: rgba(255, 255, 255, 0.85);
+      background: #eef7ed;
+      color: #244c20;
       font-size: 0.68rem;
     }
     .avail-dot {
@@ -547,10 +556,11 @@ gsap.registerPlugin(ScrollTrigger);
       height: 6px;
       border-radius: 999px;
       background: #2f7928;
-      box-shadow: 0 0 0 3px rgba(47, 121, 40, 0.16);
+      box-shadow: 0 0 0 3px rgba(47, 121, 40, 0.2);
     }
     .spin-star {
       display: inline-block;
+      color: #90211d;
       animation: spin 10s linear infinite;
     }
     .hero-top-right {
@@ -572,9 +582,10 @@ gsap.registerPlugin(ScrollTrigger);
       font-size: 1.1rem;
       cursor: pointer;
       padding: 0.4rem 0.75rem;
-      border: 1px solid var(--color-border);
+      border: 1px solid rgba(43, 81, 100, 0.28);
       border-radius: var(--br-sm);
-      background: var(--color-white);
+      background: #efeeeb;
+      color: #2b5164;
     }
     .odometer-reel-wrap {
       height: 1.25em;
@@ -588,27 +599,43 @@ gsap.registerPlugin(ScrollTrigger);
     }
     .hero-title-row {
       display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 2rem;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 0.75rem;
       margin-bottom: 2.25rem;
     }
+    .hero-name-wrap {
+      position: relative;
+      display: inline-block;
+    }
     .hero-h1 {
+      font-family: var(--font-display);
+      font-weight: 800;
       margin: 0;
+      text-align: center;
+      font-size: clamp(3.25rem, 11.2vw, 10.75rem);
+      line-height: 0.96;
+      letter-spacing: -0.04em;
+      white-space: nowrap;
+    }
+    .hero-name-outline {
+      color: transparent;
+      -webkit-text-stroke: 1.5px color-mix(in srgb, var(--color-primary) 30%, transparent);
+    }
+    .hero-name-fill {
+      position: absolute;
+      inset: 0;
+      color: var(--color-primary);
+      clip-path: inset(100% 0 0 0);
+      will-change: clip-path;
     }
     .hero-edition {
       display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 0.25rem;
-      padding-bottom: 0.65rem;
-      opacity: 0.78;
-    }
-    .edition-sub {
-      font-family: var(--font-display);
-      font-style: italic;
-      font-size: 1.35rem;
-      line-height: 1;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.65;
     }
     .hero-grid {
       display: grid;
@@ -659,6 +686,25 @@ gsap.registerPlugin(ScrollTrigger);
       background: var(--color-box);
       position: relative;
       border-left: 1px solid var(--color-border-light);
+      transition: background-color 0.25s ease;
+    }
+    .tile-ig {
+      background: #fdf4f6;
+    }
+    .tile-ig:hover {
+      background: #fce7ec;
+    }
+    .tile-in {
+      background: #f1f6fa;
+    }
+    .tile-in:hover {
+      background: #e3eef7;
+    }
+    .tile-mail {
+      background: #f8f2e9;
+    }
+    .tile-mail:hover {
+      background: #f2ebde;
     }
     .hero-tile-idx {
       position: absolute;
@@ -775,13 +821,15 @@ gsap.registerPlugin(ScrollTrigger);
       gap: 0.75rem;
     }
     .status-pill {
-      padding: 0.3rem 0.6rem;
-      border: 1px solid var(--color-border);
+      padding: 0.3rem 0.68rem;
+      border: 1px solid #b7dbb3;
       border-radius: var(--br-pill);
-      background: var(--color-white);
+      background: #eef7ed;
+      color: #244c20;
     }
     .status-pill.is-progress {
-      border-color: #90211d;
+      border-color: rgba(144, 33, 29, 0.35);
+      background: #fef0f3;
       color: #90211d;
     }
     .project-preview-center {
@@ -845,10 +893,18 @@ gsap.registerPlugin(ScrollTrigger);
     .mp-bg-tile {
       position: absolute;
       inset: 0;
-      background: #efefef;
+      background: #f2ebde;
       opacity: 0;
       z-index: 0;
       pointer-events: none;
+    }
+    .mp-tag {
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--br-pill);
+      border: 1px solid rgba(43, 81, 100, 0.2);
+      background: #efeeeb;
+      color: #2b5164;
+      width: fit-content;
     }
     .mp-row > *:not(.mp-bg-tile) {
       position: relative;
@@ -874,6 +930,13 @@ gsap.registerPlugin(ScrollTrigger);
       font-size: 1.65rem;
       font-weight: 200;
     }
+    .about-sec {
+      background: #f6f5f4;
+      border-top: 1px solid var(--color-border);
+    }
+    .about-tag {
+      color: #2b5164;
+    }
     .about-layout {
       display: grid;
       grid-template-columns: 1fr 2fr;
@@ -886,6 +949,18 @@ gsap.registerPlugin(ScrollTrigger);
       font-weight: 200;
       line-height: 1.25;
       margin-bottom: 2rem;
+    }
+    .hl-slate {
+      color: #2b5164;
+      font-style: italic;
+    }
+    .hl-crimson {
+      color: #90211d;
+      font-style: italic;
+    }
+    .hl-forest {
+      color: #244c20;
+      font-style: italic;
     }
     /* PHASE 3: PINNED 4-PANEL HORIZONTAL SERVICES */
     .services-sec {
@@ -958,16 +1033,16 @@ gsap.registerPlugin(ScrollTrigger);
     }
     .headline-big {
       font-family: var(--font-display);
-      font-size: clamp(2.6rem, 5.2vw, 5rem);
-      font-weight: 200;
-      line-height: 1.06;
-      letter-spacing: -0.02em;
+      font-size: clamp(2.25rem, 4.4vw, 4.15rem);
+      font-weight: 800;
+      line-height: 1.02;
+      letter-spacing: -0.03em;
       max-width: 15ch;
       margin-block: 1.5rem 2.25rem;
     }
     .headline-big em {
-      font-style: italic;
-      opacity: 0.78;
+      font-style: normal;
+      opacity: 0.72;
     }
     .headline-foot {
       display: flex;
@@ -1245,6 +1320,65 @@ gsap.registerPlugin(ScrollTrigger);
       transform-origin: left center;
       transform: scaleX(0);
     }
+    :host-context(html[data-mode="dark"]) .hero-sec {
+      background-color: #0c0c0d;
+      background-image:
+        radial-gradient(circle at 82% 18%, rgba(79, 140, 173, 0.1), transparent 42%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, var(--box-size) var(--box-size), var(--box-size) var(--box-size);
+    }
+    :host-context(html[data-mode="dark"]) .availability-pill {
+      background: #132413;
+      border-color: #2f5e2c;
+      color: #9be096;
+    }
+    :host-context(html[data-mode="dark"]) .hero-badge,
+    :host-context(html[data-mode="dark"]) .about-tag,
+    :host-context(html[data-mode="dark"]) .hl-slate {
+      color: #8cc2de;
+    }
+    :host-context(html[data-mode="dark"]) .hl-crimson {
+      color: #e88b85;
+    }
+    :host-context(html[data-mode="dark"]) .hl-forest {
+      color: #8ad484;
+    }
+    :host-context(html[data-mode="dark"]) .odometer {
+      background: #151b20;
+      border-color: rgba(140, 194, 222, 0.25);
+      color: #d8e7ef;
+    }
+    :host-context(html[data-mode="dark"]) .hero-grid {
+      background: #111113;
+    }
+    :host-context(html[data-mode="dark"]) .tile-ig,
+    :host-context(html[data-mode="dark"]) .tile-in,
+    :host-context(html[data-mode="dark"]) .tile-mail {
+      background: #16161a;
+    }
+    :host-context(html[data-mode="dark"]) .project-visual {
+      background-color: #16161a !important;
+    }
+    :host-context(html[data-mode="dark"]) .project-preview-center {
+      color: #f4f2ee !important;
+    }
+    :host-context(html[data-mode="dark"]) .mp-bg-tile {
+      background: #1b1917;
+    }
+    :host-context(html[data-mode="dark"]) .mp-tag {
+      background: #172128;
+      border-color: rgba(140, 194, 222, 0.22);
+      color: #9fc3d6;
+    }
+    :host-context(html[data-mode="dark"]) .about-sec {
+      background: #121215;
+    }
+    :host-context(html[data-mode="dark"]) .artifact-card,
+    :host-context(html[data-mode="dark"]) .kicker-pill,
+    :host-context(html[data-mode="dark"]) .skill-box.is-white-cell {
+      background: rgba(25, 25, 30, 0.85);
+    }
     @media (max-width: 960px) {
       .projects-grid,
       .about-layout,
@@ -1407,6 +1541,7 @@ export class HomeComponent {
   @ViewChild('servicesSec') servicesSec?: ElementRef<HTMLElement>;
   @ViewChild('servicesTrack') servicesTrack?: ElementRef<HTMLElement>;
   @ViewChild('railFill') railFill?: ElementRef<HTMLElement>;
+  @ViewChild('heroFill') heroFill?: ElementRef<HTMLElement>;
 
   private readonly el = inject(ElementRef<HTMLElement>);
   private readonly destroyRef = inject(DestroyRef);
@@ -1458,15 +1593,23 @@ export class HomeComponent {
 
       const mm = gsap.matchMedia();
       const ctx = gsap.context(() => {
-        mm.add('(prefers-reduced-motion: no-preference)', () => {
-          // Hero intro
-          gsap.from('.hero-h1', {
-            yPercent: 20,
-            opacity: 0,
-            duration: 0.85,
-            ease: 'power3.out',
-          });
+        // Hero opening outline-to-solid fill animation (always plays on load)
+        const heroFillEl = this.heroFill?.nativeElement;
+        const loaderDone = typeof window !== 'undefined' && !!sessionStorage.getItem('anant_loader_done');
+        if (heroFillEl) {
+          gsap.fromTo(
+            heroFillEl,
+            { clipPath: 'inset(100% 0 0 0)' },
+            {
+              clipPath: 'inset(0% 0 0 0)',
+              duration: 1.4,
+              delay: loaderDone ? 0.1 : 1.75,
+              ease: 'power2.inOut',
+            }
+          );
+        }
 
+        mm.add('(prefers-reduced-motion: no-preference)', () => {
           // Project cards reveal
           gsap.utils.toArray<HTMLElement>('.project-card').forEach((card) => {
             gsap.from(card, {

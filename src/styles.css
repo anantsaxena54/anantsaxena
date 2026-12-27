@@ -3,9 +3,9 @@
    ========================================================================== */
 
 :root {
-  --font-display: 'Editorial New', 'Instrument Serif', 'Cormorant Garamond', Georgia, serif;
-  --font-body: 'Neue Montreal', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'Supply Mono', 'Space Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-display: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
   --container-spacing: 2.5rem;
   --nav-height: 6.25rem;
@@ -75,6 +75,40 @@ body[data-theme="theme-4"] {
   --color-box: #fef0f3;
   --color-border-light: #d3ead0;
   --color-border: #d3ead0;
+}
+
+/* Dark Mode Overrides */
+html[data-mode="dark"],
+body[data-mode="dark"] {
+  --color-primary: #f4f2ee;
+  --color-primary-2: #d8d4cc;
+  --color-white: #0c0c0d;
+  --color-secondary: #0c0c0d;
+  --color-box: #151518;
+  --color-border-light: rgba(255, 255, 255, 0.06);
+  --color-border: rgba(255, 255, 255, 0.14);
+}
+
+html[data-mode="dark"][data-theme="theme-2"],
+body[data-mode="dark"][data-theme="theme-2"] {
+  --color-primary: #d8e7ef;
+  --color-primary-2: #9fc3d6;
+  --color-white: #101b22;
+  --color-secondary: #101b22;
+  --color-box: #16242d;
+  --color-border-light: rgba(216, 231, 239, 0.08);
+  --color-border: rgba(216, 231, 239, 0.16);
+}
+
+html[data-mode="dark"][data-theme="theme-3"],
+body[data-mode="dark"][data-theme="theme-3"] {
+  --color-primary: #f2dad6;
+  --color-primary-2: #e39f9a;
+  --color-white: #1d1010;
+  --color-secondary: #1d1010;
+  --color-box: #261515;
+  --color-border-light: rgba(242, 218, 214, 0.08);
+  --color-border: rgba(242, 218, 214, 0.16);
 }
 
 @media (min-width: 2400px) {
@@ -174,18 +208,19 @@ svg {
 
 h1 {
   font-family: var(--font-display);
-  font-weight: 200;
-  font-size: var(--font-s-h1);
+  font-weight: 800;
+  font-size: clamp(2.85rem, 6.8vw, 6.25rem);
   letter-spacing: -0.03em;
-  line-height: 1;
+  line-height: 1.02;
 }
 
 h2,
 h3 {
   font-family: var(--font-display);
-  font-weight: 200;
+  font-weight: 700;
   font-size: var(--font-s-h2);
-  line-height: 1.2;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
 }
 
 .h2-tag {
@@ -204,7 +239,7 @@ h3 {
   letter-spacing: -0.02em;
 }
 
-:not(pre) > code {
+:not(pre)>code {
   font-family: var(--font-mono);
   font-size: 0.86em;
   letter-spacing: -0.01em;
@@ -284,10 +319,9 @@ h3 {
   display: inline-flex;
   align-items: center;
   gap: 0.75rem;
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  font-style: italic;
-  font-weight: 200;
+  font-family: var(--font-body);
+  font-size: 1.2rem;
+  font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1;
   padding: 0.65rem 1.25rem 0.65rem 0;
@@ -319,10 +353,16 @@ h3 {
    ========================================================================== */
 
 @keyframes scrollDown {
-  0%, 30%, 60%, 100% {
+
+  0%,
+  30%,
+  60%,
+  100% {
     transform: translateY(0) rotate(135deg);
   }
-  15%, 45% {
+
+  15%,
+  45% {
     transform: translateY(6px) rotate(135deg);
   }
 }
@@ -331,6 +371,7 @@ h3 {
   0% {
     transform: rotate(0deg);
   }
+
   100% {
     transform: rotate(360deg);
   }
@@ -340,18 +381,23 @@ h3 {
   0% {
     transform: translateX(0);
   }
+
   100% {
     transform: translateX(-50%);
   }
 }
 
 @keyframes cardShake {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: rotateY(180deg) translateX(0);
   }
+
   25% {
     transform: rotateY(180deg) translateX(-4px);
   }
+
   75% {
     transform: rotateY(180deg) translateX(4px);
   }
@@ -362,10 +408,12 @@ h3 {
     opacity: 0;
     transform: scale(0.5);
   }
+
   70% {
     opacity: 1;
     transform: scale(1.15);
   }
+
   100% {
     opacity: 1;
     transform: scale(1);
@@ -373,9 +421,12 @@ h3 {
 }
 
 @keyframes winPulse {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: rotateY(180deg) scale(1);
   }
+
   50% {
     transform: rotateY(180deg) scale(1.12);
   }

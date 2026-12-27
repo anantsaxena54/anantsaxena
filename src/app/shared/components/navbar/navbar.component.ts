@@ -2,6 +2,7 @@ import { Component, DestroyRef, ElementRef, afterNextRender, inject, input, sign
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import gsap from 'gsap';
 import { SoundService } from '../../../core/services/sound.service';
+import { ThemeService } from '../../../core/services/theme.service';
 import { NavLetterRollComponent } from '../../animations/nav-letter-roll.component';
 
 @Component({
@@ -83,6 +84,17 @@ import { NavLetterRollComponent } from '../../animations/nav-letter-roll.compone
         <div class="nav-actions">
           <button
             type="button"
+            class="mode-btn h2-tag"
+            (click)="theme.toggleColorMode(); sound.playClick()"
+            (mouseenter)="sound.playHover()"
+            [attr.aria-label]="theme.colorMode() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'"
+          >
+            <span aria-hidden="true">{{ theme.colorMode() === 'dark' ? '☀' : '☾' }}</span>
+            <span class="mode-label">{{ theme.colorMode() === 'dark' ? 'LIGHT' : 'DARK' }}</span>
+          </button>
+
+          <button
+            type="button"
             class="sound-btn h2-tag"
             (click)="sound.toggleMute()"
             (mouseenter)="sound.playHover()"
@@ -150,7 +162,7 @@ import { NavLetterRollComponent } from '../../animations/nav-letter-roll.compone
       width: 8px;
       height: 8px;
       border-radius: var(--br-pill);
-      background: var(--color-primary);
+      background: #90211d;
     }
     .nav-crumb {
       opacity: 0.55;
@@ -182,8 +194,8 @@ import { NavLetterRollComponent } from '../../animations/nav-letter-roll.compone
       left: 0;
       right: 0;
       bottom: 0;
-      height: 1px;
-      background: var(--color-primary);
+      height: 1.5px;
+      background: #90211d;
     }
     .nav-num {
       opacity: 0.65;
@@ -191,8 +203,9 @@ import { NavLetterRollComponent } from '../../animations/nav-letter-roll.compone
     .nav-actions {
       display: flex;
       align-items: center;
-      gap: 1rem;
+      gap: 0.65rem;
     }
+    .mode-btn,
     .sound-btn {
       display: inline-flex;
       align-items: center;
@@ -201,6 +214,16 @@ import { NavLetterRollComponent } from '../../animations/nav-letter-roll.compone
       border: 1px solid var(--color-border);
       border-radius: var(--br-pill);
       background: var(--color-box);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+    .mode-btn:hover,
+    .sound-btn:hover {
+      border-color: var(--color-primary);
+    }
+    @media (max-width: 480px) {
+      .mode-label {
+        display: none;
+      }
     }
     .sound-bars {
       display: inline-flex;
@@ -253,6 +276,7 @@ import { NavLetterRollComponent } from '../../animations/nav-letter-roll.compone
 export class NavbarComponent {
   readonly breadcrumb = input<string>('');
   readonly sound = inject(SoundService);
+  readonly theme = inject(ThemeService);
   readonly mobileOpen = signal(false);
 
   private readonly el = inject(ElementRef<HTMLElement>);
